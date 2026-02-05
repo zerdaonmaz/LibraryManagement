@@ -1,0 +1,64 @@
+@model LibraryManagement.Application.DTOs.RegisterDto
+
+@{
+    ViewData["Title"] = "Kayıt Ol";
+}
+
+<div class="row justify-content-center fade-in">
+    <div class="col-md-6">
+        <div class="card modern-card">
+            <div class="card-header bg-transparent text-center">
+                <h4>📝 ERÜ Kütüphane Sistemi</h4>
+                <p class="text-muted mb-0">Yeni Hesap Oluştur</p>
+            </div>
+            <div class="card-body">
+                <form asp-action="Register" method="post">
+                    <div asp-validation-summary="All" class="text-danger mb-3"></div>
+                    
+                    <div class="form-group mb-3">
+                        <label asp-for="FirstName" class="form-label">👤 Ad:</label>
+                        <input asp-for="FirstName" class="form-control" placeholder="Adınızı giriniz" />
+                        <span asp-validation-for="FirstName" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label asp-for="LastName" class="form-label">👤 Soyad:</label>
+                        <input asp-for="LastName" class="form-control" placeholder="Soyadınızı giriniz" />
+                        <span asp-validation-for="LastName" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label asp-for="Email" class="form-label">📧 E-posta:</label>
+                        <input asp-for="Email" class="form-control" placeholder="ornek@eru.edu.tr" />
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label asp-for="Password" class="form-label">🔒 Şifre:</label>
+                        <input asp-for="Password" class="form-control" placeholder="En az 6 karakter" />
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label asp-for="ConfirmPassword" class="form-label">🔒 Şifre Tekrar:</label>
+                        <input asp-for="ConfirmPassword" class="form-control" placeholder="Şifrenizi tekrar giriniz" />
+                        <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-modern btn-success btn-lg">
+                            📝 Hesap Oluştur
+                        </button>
+                        <a asp-action="Login" class="btn btn-modern btn-outline-primary">
+                            🔑 Zaten hesabım var
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

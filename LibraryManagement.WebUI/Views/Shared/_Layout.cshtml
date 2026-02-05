@@ -1,0 +1,132 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - LibraryManagement.WebUI</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/LibraryManagement.WebUI.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light mb-3">
+            <div class="container-fluid">
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">🏛️ ERÜ Kütüphane Sistemi</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">🏠 Ana Sayfa</a>
+                        </li>
+                        @if (User.Identity.IsAuthenticated)
+                        {
+                            @if (User.IsInRole("Admin"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-area="" asp-controller="Dashboard" asp-action="Index">📊 Dashboard</a>
+                                </li>
+                            }
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-controller="Books" asp-action="Index">📚 Kitaplar</a>
+                            </li>
+                            @if (User.IsInRole("Admin"))
+                            {
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle" href="#" id="loansDropdown" role="button" data-bs-toggle="dropdown">
+                                        📋 Ödünç İşlemleri
+                                    </a>
+                                    <ul class="dropdown-menu modern-card">
+                                        <li><a class="dropdown-item" asp-controller="Loans" asp-action="Index">📋 Tüm İşlemler</a></li>
+                                        <li><a class="dropdown-item" asp-controller="Loans" asp-action="Active">⏳ Aktif İşlemler</a></li>
+                                        <li><a class="dropdown-item text-danger" asp-controller="Loans" asp-action="Overdue">⚠️ Geciken Kitaplar</a></li>
+                                        <li><hr class="dropdown-divider"></li>
+                                        <li><a class="dropdown-item" asp-controller="Loans" asp-action="Create">➕ Yeni Ödünç Ver</a></li>
+                                    </ul>
+                                </li>
+                            }
+                            @if (User.IsInRole("User"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-area="" asp-controller="Loans" asp-action="MyLoans">📖 Kitaplarım</a>
+                                </li>
+                            }
+                            @if (User.IsInRole("Admin"))
+                            {
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle" href="#" id="adminDropdown" role="button" data-bs-toggle="dropdown">
+                                        👑 Yönetim
+                                    </a>
+                                    <ul class="dropdown-menu modern-card">
+                                        <li><a class="dropdown-item" asp-controller="Books" asp-action="Create">➕ Yeni Kitap Ekle</a></li>
+                                        <li><a class="dropdown-item" asp-controller="Dashboard" asp-action="Index">📊 Raporlar</a></li>
+                                        <li><hr class="dropdown-divider"></li>
+                                        <li><a class="dropdown-item text-info">👑 Admin Paneli</a></li>
+                                    </ul>
+                                </li>
+                            }
+                        }
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Privacy">🔒 Gizlilik</a>
+                        </li>
+                    </ul>
+                    <ul class="navbar-nav">
+                        @if (User.Identity.IsAuthenticated)
+                        {
+                            <li class="nav-item">
+                                <span class="navbar-text">
+                                    👋 Hoş geldiniz, @User.Identity.Name! 
+                                    @if (User.IsInRole("Admin"))
+                                    {
+                                        <span class="badge bg-danger ms-1">👑 Admin</span>
+                                    }
+                                    else if (User.IsInRole("User"))
+                                    {
+                                        <span class="badge bg-primary ms-1">👤 Kullanıcı</span>
+                                    }
+                                </span>
+                            </li>
+                            <li class="nav-item">
+                                <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                                    <button type="submit" class="btn btn-modern btn-danger btn-sm">🚪 Çıkış Yap</button>
+                                </form>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link btn btn-modern btn-primary btn-sm me-2" asp-controller="Account" asp-action="Login">🔑 Giriş Yap</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link btn btn-modern btn-success btn-sm" asp-controller="Account" asp-action="Register">📝 Kayıt Ol</a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="container fade-in">
+        @if (User.Identity.IsAuthenticated && User.IsInRole("User"))
+        {
+            @await Component.InvokeAsync("OverdueWarning")
+        }
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="footer text-muted">
+        <div class="container">
+            &copy; 2026 - 🏛️ ERÜ Kütüphane Sistemi - Erciyes Üniversitesi Bilgi İşlem Daire Başkanlığı - <a asp-area="" asp-controller="Home" asp-action="Privacy">🔒 Gizlilik</a>
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,97 @@
+@model List<LibraryManagement.Application.DTOs.LoanDto>
+
+@{
+    ViewData["Title"] = ViewBag.PageTitle ?? "Ödünç Verilen Kitaplar";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>@ViewData["Title"]</h2>
+    <a asp-action="Create" class="btn btn-primary">Yeni Ödünç Ver</a>
+</div>
+
+<div class="mb-3">
+    <a asp-action="Index" class="btn btn-outline-secondary">Tümü</a>
+    <a asp-action="Active" class="btn btn-outline-info">Aktif</a>
+    <a asp-action="Overdue" class="btn btn-outline-danger">Geciken</a>
+</div>
+
+@if (ViewBag.ShowOverdueAlert == true)
+{
+    <div class="alert alert-warning">
+        <i class="fas fa-exclamation-triangle"></i>
+        <strong>Dikkat!</strong> Bu kitaplar iade tarihini geçmiştir. Lütfen kullanıcılarla iletişime geçin.
+    </div>
+}
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Kitap</th>
+            <th>Yazar</th>
+            <th>Kullanıcı</th>
+            <th>Ödünç Tarihi</th>
+            <th>İade Tarihi</th>
+            <th>Durum</th>
+            <th>İşlemler</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var loan in Model)
+        {
+            <tr class="@(loan.IsOverdue ? "table-danger" : "")">
+                <td>@loan.BookTitle</td>
+                <td>@loan.AuthorName</td>
+                <td>
+                    @loan.UserFullName
+                    <br><small class="text-muted">@loan.UserName</small>
+                </td>
+                <td>@loan.LoanDate.ToString("dd.MM.yyyy")</td>
+                <td>@loan.DueDate.ToString("dd.MM.yyyy")</td>
+                <td>
+                    @if (loan.IsReturned)
+                    {
+                        <span class="badge bg-success">İade Edildi</span>
+                        <br><small>@loan.ReturnDate?.ToString("dd.MM.yyyy")</small>
+                    }
+                    else if (loan.IsOverdue)
+                    {
+                        <span class="badge bg-danger">Gecikmiş</span>
+                        <br><small>@Math.Abs(loan.DaysRemaining) gün gecikme</small>
+                    }
+                    else
+                    {
+                        <span class="badge bg-warning">Ödünçte</span>
+                        <br><small>@loan.DaysRemaining gün kaldı</small>
+                    }
+                </td>
+                <td>
+                    @if (!loan.IsReturned)
+                    {
+                        <form asp-action="Return" method="post" class="d-inline">
+                            <input type="hidden" name="id" value="@loan.Id" />
+                            <button type="submit" class="btn btn-sm btn-success" 
+                                    onclick="return confirm('Bu kitabı iade etmek istediğinizden emin misiniz?')">
+                                İade Et
+                            </button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Henüz ödünç verilmiş kitap bulunmamaktadır.</div>
+}

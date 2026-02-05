@@ -1,0 +1,46 @@
+@model List<LibraryManagement.Application.DTOs.LoanDto>
+
+@if (Model != null && Model.Any())
+{
+    <div class="alert alert-danger alert-dismissible fade show modern-card mb-3" role="alert">
+        <div class="d-flex align-items-center">
+            <div class="me-3">
+                <i class="fas fa-exclamation-triangle fa-2x text-danger"></i>
+            </div>
+            <div class="flex-grow-1">
+                <h5 class="alert-heading mb-2">⚠️ Gecikmiş Kitap Uyarısı!</h5>
+                <p class="mb-2">
+                    <strong>@Model.Count</strong> adet kitabınızın iade süresi geçmiş. Lütfen en kısa sürede iade ediniz.
+                </p>
+                <hr class="my-2">
+                <div class="row">
+                    @foreach (var loan in Model.Take(3))
+                    {
+                        <div class="col-md-4 mb-2">
+                            <div class="card border-danger">
+                                <div class="card-body p-2">
+                                    <h6 class="card-title text-danger mb-1">📚 @loan.BookTitle</h6>
+                                    <small class="text-muted">
+                                        👤 @loan.AuthorName<br>
+                                        📅 Son tarih: @loan.DueDate.ToString("dd.MM.yyyy")<br>
+                                        ⏰ <strong>@Math.Abs(loan.DaysRemaining) gün gecikmiş</strong>
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+                @if (Model.Count > 3)
+                {
+                    <small class="text-muted">ve @(Model.Count - 3) kitap daha...</small>
+                }
+                <div class="mt-2">
+                    <a asp-controller="Loans" asp-action="MyLoans" class="btn btn-sm btn-outline-danger">
+                        📖 Tüm Kitaplarımı Görüntüle
+                    </a>
+                </div>
+            </div>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}

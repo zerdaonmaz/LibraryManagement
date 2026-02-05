@@ -1,0 +1,193 @@
+﻿@{
+    ViewData["Title"] = "Ana Sayfa";
+}
+
+<div class="fade-in">
+    <!-- Hero Section -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card modern-card text-center py-5">
+                <div class="card-body">
+                    <div class="mb-4">
+                        <h1 class="display-4 mb-3">📚 ERÜ Kütüphane Yönetim Sistemi</h1>
+                        <h5 class="text-muted mb-4">Erciyes Üniversitesi Bilgi İşlem Daire Başkanlığı</h5>
+                    </div>
+                    <p class="lead mb-4">Üniversitemiz kütüphanesinin dijital yönetimi için geliştirilmiş entegre platform</p>
+                    @if (User.Identity.IsAuthenticated)
+                    {
+                        <div class="d-flex justify-content-center gap-3 flex-wrap">
+                            <a asp-controller="Dashboard" asp-action="Index" class="btn btn-modern btn-primary btn-lg">
+                                📊 Yönetim Paneli
+                            </a>
+                            <a asp-controller="Books" asp-action="Index" class="btn btn-modern btn-success btn-lg">
+                                📚 Kitap Kataloğu
+                            </a>
+                            <a asp-controller="Loans" asp-action="Create" class="btn btn-modern btn-warning btn-lg">
+                                📋 Ödünç İşlemleri
+                            </a>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="d-flex justify-content-center gap-3 flex-wrap">
+                            <a asp-controller="Account" asp-action="Login" class="btn btn-modern btn-primary btn-lg">
+                                🔐 Sisteme Giriş
+                            </a>
+                            <a asp-controller="Account" asp-action="Register" class="btn btn-modern btn-success btn-lg">
+                                📝 Yeni Hesap
+                            </a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <div class="row mb-5 slide-in">
+        <div class="col-md-4 mb-4">
+            <div class="card gradient-card-primary h-100">
+                <div class="card-body text-center">
+                    <div class="mb-3">
+                        <i class="fas fa-database fa-3x opacity-75"></i>
+                    </div>
+                    <h5>📚 Katalog Yönetimi</h5>
+                    <p class="mb-0">Üniversite kütüphanesindeki tüm kaynakları dijital ortamda kategorize edin ve yönetin. Gelişmiş arama ve filtreleme sistemi.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card gradient-card-success h-100">
+                <div class="card-body text-center">
+                    <div class="mb-3">
+                        <i class="fas fa-exchange-alt fa-3x opacity-75"></i>
+                    </div>
+                    <h5>📋 Ödünç Takip Sistemi</h5>
+                    <p class="mb-0">Öğrenci ve personel ödünç işlemlerini takip edin. Otomatik iade hatırlatmaları ve gecikme yönetimi.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card gradient-card-warning h-100">
+                <div class="card-body text-center">
+                    <div class="mb-3">
+                        <i class="fas fa-chart-line fa-3x opacity-75"></i>
+                    </div>
+                    <h5>📊 Raporlama ve Analiz</h5>
+                    <p class="mb-0">Kütüphane kullanım istatistikleri, popüler kaynaklar ve detaylı performans raporları.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (User.Identity.IsAuthenticated)
+    {
+        <!-- Quick Access for Staff -->
+        <div class="row mb-5 fade-in">
+            <div class="col-12">
+                <div class="card modern-card">
+                    <div class="card-header bg-transparent">
+                        <h5>⚡ Hızlı İşlemler</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row text-center">
+                            <div class="col-md-3 mb-3">
+                                <a asp-controller="Books" asp-action="Create" class="text-decoration-none">
+                                    <div class="p-3 rounded bg-light quick-access-item">
+                                        <i class="fas fa-plus-circle fa-2x text-primary mb-2"></i>
+                                        <p class="mb-0 fw-bold">➕ Yeni Kaynak Ekle</p>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <a asp-controller="Loans" asp-action="Active" class="text-decoration-none">
+                                    <div class="p-3 rounded bg-light quick-access-item">
+                                        <i class="fas fa-clock fa-2x text-warning mb-2"></i>
+                                        <p class="mb-0 fw-bold">⏳ Aktif Ödünçler</p>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <a asp-controller="Loans" asp-action="Overdue" class="text-decoration-none">
+                                    <div class="p-3 rounded bg-light quick-access-item">
+                                        <i class="fas fa-exclamation-triangle fa-2x text-danger mb-2"></i>
+                                        <p class="mb-0 fw-bold">⚠️ Geciken İadeler</p>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <a asp-controller="Dashboard" asp-action="Index" class="text-decoration-none">
+                                    <div class="p-3 rounded bg-light quick-access-item">
+                                        <i class="fas fa-chart-bar fa-2x text-info mb-2"></i>
+                                        <p class="mb-0 fw-bold">📈 İstatistikler</p>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    <!-- Information Section -->
+    <div class="row slide-in">
+        <div class="col-md-6 mb-4">
+            <div class="card modern-card h-100">
+                <div class="card-header bg-transparent">
+                    <h5>🏛️ Sistem Özellikleri</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><i class="fas fa-shield-alt text-success me-2"></i> Güvenli kullanıcı yetkilendirme sistemi</li>
+                        <li class="mb-2"><i class="fas fa-search text-success me-2"></i> Gelişmiş katalog arama ve filtreleme</li>
+                        <li class="mb-2"><i class="fas fa-bell text-success me-2"></i> Otomatik iade hatırlatma sistemi</li>
+                        <li class="mb-2"><i class="fas fa-chart-pie text-success me-2"></i> Detaylı kullanım raporları</li>
+                        <li class="mb-2"><i class="fas fa-tags text-success me-2"></i> Kategori bazlı kaynak organizasyonu</li>
+                        <li class="mb-0"><i class="fas fa-mobile-alt text-success me-2"></i> Mobil uyumlu responsive tasarım</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 mb-4">
+            <div class="card modern-card h-100">
+                <div class="card-header bg-transparent">
+                    <h5>📋 Kullanım Kılavuzu</h5>
+                </div>
+                <div class="card-body">
+                    @if (User.Identity.IsAuthenticated)
+                    {
+                        <ol class="list-unstyled">
+                            <li class="mb-2"><span class="badge bg-primary me-2">1</span> Yönetim panelinden genel durumu kontrol edin</li>
+                            <li class="mb-2"><span class="badge bg-primary me-2">2</span> Katalog bölümünden yeni kaynaklar ekleyin</li>
+                            <li class="mb-2"><span class="badge bg-primary me-2">3</span> Ödünç işlemlerini takip ve yönetim yapın</li>
+                            <li class="mb-2"><span class="badge bg-primary me-2">4</span> Geciken iadeleri kontrol edin</li>
+                            <li class="mb-0"><span class="badge bg-primary me-2">5</span> Periyodik raporları inceleyin</li>
+                        </ol>
+                    }
+                    else
+                    {
+                        <ol class="list-unstyled">
+                            <li class="mb-2"><span class="badge bg-primary me-2">1</span> Sisteme giriş yapın veya yeni hesap oluşturun</li>
+                            <li class="mb-2"><span class="badge bg-primary me-2">2</span> Yönetim panelini keşfedin</li>
+                            <li class="mb-2"><span class="badge bg-primary me-2">3</span> Katalog ve ödünç işlemlerini yönetin</li>
+                            <li class="mb-0"><span class="badge bg-primary me-2">4</span> Raporları inceleyin ve analiz yapın</li>
+                        </ol>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Info -->
+    <div class="row mt-5 fade-in">
+        <div class="col-12">
+            <div class="card modern-card">
+                <div class="card-body text-center">
+                    <p class="mb-2"><strong>🏛️ Erciyes Üniversitesi Bilgi İşlem Daire Başkanlığı</strong></p>
+                    <p class="text-muted mb-0">Kütüphane Yönetim Sistemi - Dijital Dönüşüm Projesi</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
